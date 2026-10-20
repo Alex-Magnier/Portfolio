@@ -1,7 +1,5 @@
 # portfolio non terminé, à finir !!
 -modifier partie a propos separer partie perso et loisir de la présentation du portfolio
--ajouter des capsules skills
-    -docker 
-    -pi-hole
-    -fedoraOS
-    -Ubuntu
+-faire la page projets
+-faire la page experience
+-faire la page me contacter
