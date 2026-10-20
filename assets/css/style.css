@@ -192,7 +192,7 @@ nav ul li a:focus-visible {
 }
 
 .content-about div {
-  margin-right: 200px;
+  margin-right: 300px;
 }
 
 .content-about p {
@@ -227,25 +227,34 @@ nav ul li a:focus-visible {
   font-family: var(--font-family);
   letter-spacing: 0.68px;
 }
+
 .skill-capsule {
   background-color: rgba(0, 0, 0, 0.1);
   border: var(--border-color) 0.5px solid;
   border-radius: 100px;
-  margin-right: 25px;
   padding: 8px 16px;
+  margin-right: 10px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  white-space: nowrap;
+  flex-wrap: wrap;
 }
 
 .skill-capsule img {
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
+}
+
+#logo-github {
+    filter: invert(1);
+}
+
+#logo-macos {
+    filter: invert(1);
 }
 
 .skill-capsule p {
   color: var(--text-color);
   font-family: var(--font-family);
-  font-size: 15px;
+  font-size: 14px;
 }
