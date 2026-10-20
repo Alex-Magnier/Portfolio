@@ -120,6 +120,12 @@ nav ul li a:focus-visible {
   border-radius: 20px;
 }
 
+#photo-profil:hover {
+  box-shadow: 0px 0px 10px var(--primary-color);
+  transition: box-shadow 0.25s ease;
+  scale: 1.05;
+}
+
 .content-text h1 {
   font-size: 100px;
   color: var(--text-color);
@@ -161,6 +167,11 @@ nav ul li a:focus-visible {
   font-family: var(--font-family);
 }
 
+.primary-button:hover {
+  box-shadow: 0px 0px 10px var(--secondary-color);
+  transition: box-shadow 0.25s ease;
+}
+
 .secondary-button {
   text-decoration: none;
   display: flex;
@@ -174,6 +185,11 @@ nav ul li a:focus-visible {
   color: var(--text-color);
   font-family: var(--font-family);
   font-weight: 500;
+}
+
+.secondary-button:hover {
+  box-shadow: 0px 0px 10px var(--primary-color);
+  transition: box-shadow 0.25s ease;
 }
 
 #about {
@@ -238,6 +254,12 @@ nav ul li a:focus-visible {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.skill-capsule:hover {
+  box-shadow: 0px 0px 10px var(--primary-color);
+  transition: box-shadow 0.25s ease;
+  scale: 1.05;
 }
 
 .skill-capsule img {
