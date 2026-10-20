@@ -113,14 +113,14 @@ nav ul li a:focus-visible {
   margin-top: 200px;
 }
 
-#photo-profil {
+.photo-profil {
   width: 300px;
   height: 300px;
   margin-right: 200px;
   border-radius: 20px;
 }
 
-#photo-profil:hover {
+.photo-profil:hover {
   box-shadow: 0px 0px 10px var(--primary-color);
   transition: box-shadow 0.25s ease;
   scale: 1.05;
