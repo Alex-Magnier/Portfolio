@@ -17,266 +17,50 @@
 
 body {
   background-color: var(--background-color);
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  color: var(--text-color);
+  font-family: var(--font-family);
 }
 
-main {
-  flex: 1;
-}
-
-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 100px;
+header {
   padding-left: 200px;
   padding-right: 200px;
-  border-top: 1px solid var(--border-color);
   background-color: var(--background-color);
 }
 
-footer p {
-  color: var(--secondary-color);
-  font-family: var(--font-family);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-#footer-logo {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-}
-
-#footer-logo a img {
-  width: 24px;
-  height: auto;
-}
-
 nav {
-  position: fixed;
-  top: 0;
-  width: 100%;
   display: flex;
-  height: 80px;
-  padding-left: 200px;
-  padding-right: 200px;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   border-bottom: 1px solid var(--border-color);
-  background: var(--background-color);
 }
 
-nav .logo {
-  width: 100px;
+nav img {
+  width: 150px;
   height: auto;
 }
 
 nav ul {
-  display: flex;
-  align-items: center;
-  gap: 40px;
   list-style: none;
+  display:flex;
+  justify-content: space-between;
+  gap: 40px;
 }
 
 nav ul li a {
-  text-decoration: none;
   color: var(--text-color);
+  text-decoration: none;
   font-family: var(--font-family);
   font-size: 15px;
-  border-radius: 6px;
   font-weight: 700;
+}
+
+.active {
+  background-color: var(--border-color);
   padding: 8px 16px;
-  /* effet de transition fluide pour un changement de couleur ici le background des li de la navbar */
-  transition: background-color 0.25s ease;
+  border-radius: 5px;
 }
 
-/* sert a faire en sorte qu'un rectangle apparaisse autour du lien actif de la navbar pour indiquer a l'utilisateur sur quelle page il se trouve */
-nav a.active {
-  background-color: rgba(161, 161, 170, 0.4);
-  color: var(--text-color);
-}
-
-/* sert a faire l'effet de survol sur les liens de la navbar pour indiquer a l'utilisateur qu'il peut cliquer dessus */
-nav ul li a:hover,
-nav ul li a:focus-visible {
-  background-color: var(--hover-color);
-}
-
-#presentation {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+main {
   padding-left: 200px;
-  margin-top: 200px;
-}
-
-.photo-profil {
-  width: 300px;
-  height: 300px;
-  margin-right: 200px;
-  border-radius: 20px;
-}
-
-.photo-profil:hover {
-  box-shadow: 0px 0px 10px var(--primary-color);
-  transition: box-shadow 0.25s ease;
-  scale: 1.05;
-}
-
-.content-text h1 {
-  font-size: 100px;
-  color: var(--text-color);
-  margin: 25px 0;
-  font-family: var(--font-family);
-  line-height: 1.2;
-  letter-spacing: 2px;
-}
-
-.content-text h2 {
-  margin-top: 20px;
-  color: var(--secondary-color);
-  font-family: var(--font-family);
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 24px;
-  letter-spacing: 0.38px;
-}
-
-.button-container {
-  display: flex;
-  justify-content: flex-start;
-  gap: 20px;
-  margin-top: 30px;
-}
-
-.primary-button {
-  text-decoration: none;
-  display: flex;
-  width: 231px;
-  height: 46px;
-  padding: 10px;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  background: var(--primary-color);
-  border-radius: 7px;
-  color: var(--text-color);
-  font-family: var(--font-family);
-}
-
-.primary-button:hover {
-  box-shadow: 0px 0px 10px var(--secondary-color);
-  transition: box-shadow 0.25s ease;
-}
-
-.secondary-button {
-  text-decoration: none;
-  display: flex;
-  width: 231px;
-  height: 46px;
-  justify-content: center;
-  align-items: center;
-  background: transparent;
-  border: 1px solid var(--border-color);
-  border-radius: 7px;
-  color: var(--text-color);
-  font-family: var(--font-family);
-  font-weight: 500;
-}
-
-.secondary-button:hover {
-  box-shadow: 0px 0px 10px var(--primary-color);
-  transition: box-shadow 0.25s ease;
-}
-
-#about {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding-left: 300px;
-  margin-top: 150px;
-}
-
-.content-about h2 {
-  font-size: 38px;
-  color: var(--primary-color);
-  font-family: var(--font-family);
-  letter-spacing: 0.68px;
-}
-
-.content-about div {
-  margin-right: 300px;
-}
-
-.content-about p {
-  font-size: 20px;
-  color: var(--secondary-color);
-  margin: 30px 0;
-  font-family: var(--font-family);
-  letter-spacing: 0.9px;
-  line-height: 30px;
-  font-style: normal;
-  font-weight: 500;
-}
-
-#skills {
-  padding-left: 300px;
-  margin-top: 100px;
-  margin-bottom: 50px;
-}
-
-#skills h2 {
-  font-size: 38px;
-  color: var(--primary-color);
-  font-family: var(--font-family);
-  letter-spacing: 0.68px;
-}
-
-#skills h3 {
-  margin-top: 50px;
-  margin-bottom: 30px;
-  font-size: 24px;
-  color: var(--secondary-color);
-  font-family: var(--font-family);
-  letter-spacing: 0.68px;
-}
-
-.skill-capsule {
-  background-color: rgba(0, 0, 0, 0.1);
-  border: var(--border-color) 0.5px solid;
-  border-radius: 100px;
-  padding: 8px 16px;
-  margin-right: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.skill-capsule:hover {
-  box-shadow: 0px 0px 10px var(--primary-color);
-  transition: box-shadow 0.25s ease;
-  scale: 1.05;
-}
-
-.skill-capsule img {
-  width: 20px;
-  height: 20px;
-}
-
-#logo-github {
-    filter: invert(1);
-}
-
-#logo-macos {
-    filter: invert(1);
-}
-
-.skill-capsule p {
-  color: var(--text-color);
-  font-family: var(--font-family);
-  font-size: 14px;
+  padding-right: 200px;
 }
