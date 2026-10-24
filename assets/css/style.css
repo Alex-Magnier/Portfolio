@@ -19,19 +19,18 @@ body {
   background-color: var(--background-color);
   color: var(--text-color);
   font-family: var(--font-family);
-}
-
-header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   padding-left: 200px;
   padding-right: 200px;
-  background-color: var(--background-color);
 }
 
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 2px solid var(--border-color);
 }
 
 nav img {
@@ -50,8 +49,14 @@ nav ul li a {
   color: var(--text-color);
   text-decoration: none;
   font-family: var(--font-family);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
+  transition: background-color 0.25s ease;
+}
+
+nav ul li a:hover,
+nav ul li a:focus-visible {
+  background-color: var(--hover-color);
 }
 
 .active {
@@ -63,4 +68,97 @@ nav ul li a {
 main {
   padding-left: 200px;
   padding-right: 200px;
+  flex: 1;
+}
+
+.main-first-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.main-first-container div {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main-first-container div h1 {
+  font-size: 100px;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.main-first-container div p {
+  font-size: 20px;
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+.main-first-container div div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+#project-button {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  padding: 8px 25px;
+  border-radius: 6px;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+#cv-button {
+  color: var(--text-color);
+  padding: 8px 25px;
+  border-radius: 6px;
+  font-size: 18px;
+  border: 2px solid var(--border-color);
+  text-decoration: none;
+}
+
+.main-first-container img {
+  width: 300px;
+  height: auto;
+  border-radius: 30px;
+}
+
+footer {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  background-color: var(--background-color);
+  border-top: 2px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p {
+  color: var(--secondary-color);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+footer a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+footer div {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+footer img {
+  width: 25px;
+  height: auto;
 }
