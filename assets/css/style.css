@@ -131,6 +131,18 @@ main {
   border-radius: 30px;
 }
 
+.about-main div p {
+  font-size: 20px;
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+.about-main div h2 {
+  font-size: 30px;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
 footer {
   padding-top: 20px;
   padding-bottom: 20px;
