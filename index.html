@@ -1,57 +1,41 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alex | Portfolio</title>
-    <!-- Permet de charger les polices Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link href="assets/css/style.css" rel="stylesheet" />
-    <!-- permet de mettre une icone dans l'onglet du navigateur -->
-    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-  </head>
-  <body>
-      <header>
-        <!-- Partie navigation du site -->
-        <nav>
-          <!-- Image qui se situe en haut a gauche de la barre de navigation et qui permet de revenir à la page d'accueil lorsque l'on clique dessus -->
-          <a href="/index.html"><img src="assets/img/logo.png" alt="Logo du portfolio" /></a>
-          <!-- Liste qui contient les liens de navigation de la barre de navigation qui redirigent vers les différentes pages du site -->
-          <ul>
-            <!-- Liens de navigation -->
-            <li><a href="/index.html" class="active">Accueil</a></li>
-            <li><a href="/about.html">À propos</a></li>
-            <li><a href="/projects.html">Projets</a></li>
-            <li><a href="/experience.html">Expérience</a></li>
-            <li><a href="/contact.html">Contact</a></li>
-          </ul>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="/assets/js/script.js" defer></script>
+    <title>Portfolio | Alex</title>
+</head>
+<body>
+    <header>
+        <div id="burger-menu">
+            <button id="burgerBtn"><img src="/assets/img/menu-burger-icon.svg" alt="burger-menu-icon" title="Icone Navigation" class="burger"></button>
+        </div>
+        <nav class="popupMenu" id="popupMenu">
+            <ul>
+                <li class="active">Accueil</li>
+                <li>À propos</li>
+                <li>Projets</li>
+                <li>Compétences</li>
+                <div class="contact">
+                    <a href=""><img src="/assets/img/github-logo.svg"></a>
+                    <a href=""><img src="/assets/img/mail-logo.svg"></a>
+                </div>
+            </ul>
         </nav>
-      </header>
-      <main>
-        <div class="main-first-container">
-          <div>
-            <p>Salut, moi c'est</p>
-            <h1>Alex.</h1>
-            <p>Étudiant en première année de Bachelor à La Manu</p>
-            <div>
-              <a href="/projects.html" id="project-button">Voir mes projets</a>
-              <a href="/assets/docs/mon-cv.pdf" target="_blank" id="cv-button">Télécharger mon cv</a>
+    </header>
+    <main>
+        <div class="main-container">
+            <h1>Alex</h1>
+            <p>Étudiant à La Manu, en Bachelor Chef de Projet Développement et Data</p>
+            <div class="button-main">
+                <a href="" id="project-button">Mes projets</a>
+                <a href="" id="about-button">À propos</a>
             </div>
-          </div>
-          <img src="assets/img/moi.jpg" alt="Photo de Alex" />
         </div>
-      </main>
-      <footer>
-        <p>Portfolio fait par <a href="https://github.com/Alex-Magnier">Alex</a> avec HTML et CSS</p>
-        <div>
-          <a href="https://github.com/Alex-Magnier" target="_blank"> <img src="assets/img/github.png" title="Github" alt="Logo Github" class="logo"/></a>
-          <a href="mailto:a.magnier.contact@gmail.com"> <img src="assets/img/mail.png" title="Mail" alt="Logo Mail" class="logo"/></a>
-        </div>
-      </footer>
-  </body>
+    </main>
+    <footer></footer>
+</body>
 </html>
