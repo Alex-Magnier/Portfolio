@@ -67,6 +67,7 @@ header button {
     background-color: transparent;
     border: none;
     width: 10%;
+    /* Permets d'avoir un curseur different en passant sur le bouton fonctionne que sur pc */
     cursor: pointer;
 }
 
@@ -90,8 +91,7 @@ header button img {
     align-items: center;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 300ms ease-in-out,
-                visibility 300ms ease-in-out;
+    transition: opacity 300ms ease-in-out;
 }
 
 .popupMenu.open {
@@ -158,6 +158,10 @@ header button img {
     display: flex;
     justify-content: space-between;
     gap: 5%;
+}
+
+.button-main a {
+    white-space: nowrap;
 }
 
 #project-button {
