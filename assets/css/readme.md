@@ -1,4 +1,5 @@
-A faire
-page skills
-responsive tablette
-responsive desktop
+# A faire
+* page skills
+* ajouter telechargement du cv
+* responsive tablette
+* responsive desktop
