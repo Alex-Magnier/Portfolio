@@ -220,6 +220,11 @@ footer {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    width: 100%;
+}
+
+.about-main-container > div:first-child {
+    width: auto;
 }
 
 .about-main-container a {
@@ -237,6 +242,13 @@ footer {
 .about-main-container > div:nth-child(2) {
     align-items: center;
     text-align: center;
+}
+
+.about-main-container #about-card {
+    align-self: stretch;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background-color: var(--bg-surface);
 }
 
 .about-main-container > div:nth-child(7) {
