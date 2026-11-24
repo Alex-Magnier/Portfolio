@@ -1,0 +1,229 @@
+/* Valeurs partagées dans toute la page. clamp garde la marge entre 14 et 64 px, avec 4vw entre les deux. */
+:root {
+  color-scheme: dark;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #f4f3ef;
+  --marge: clamp(14px, 4vw, 64px);
+}
+
+/* Inclut bordure et padding dans les dimensions. Les règles suivantes enlèvent les marges par défaut. */
+* {
+  box-sizing: border-box;
+}
+body, figure, figcaption p {
+  margin: 0;
+}
+button, a {
+  color: inherit;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+/* Rends la navigation au clavier visible avec un contour autour du lien ou du bouton actif. */
+:focus-visible {
+  outline: 3px solid #edc79e;
+  outline-offset: 3px;
+}
+/* Respecte l’attribut HTML hidden, même si une autre règle CSS définit display. */
+[hidden] {
+  display: none !important;
+}
+
+/* fixed et inset: 0 épinglent les quatre bords à la fenêtre. Le dégradé éclaire le fond derrière le canvas. */
+main {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #666b65, #444945 45%, #202622 95%);
+}
+
+/* Étire la figure et le dessin sur toute la surface du main. touch-action réserve les gestes du canvas à la 3D. */
+figure, canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+canvas {
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+
+/* Le z-index superpose le menu à la scène. Flexbox sépare la signature et la navigation.
+   pointer-events laisse le visiteur tourner l’avion en glissant dans les espaces vides de l’en-tête. */
+.site-header {
+  position: fixed;
+  z-index: 2;
+  inset: 14px var(--marge) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+/* Réactive les clics sur les deux parties interactives de l’en-tête. */
+.signature, nav {
+  pointer-events: auto;
+}
+.signature {
+  text-decoration: none;
+  font-size: .9rem;
+}
+.signature b {
+  margin-right: .4rem;
+  font: bold 2rem/1 Georgia, serif;
+  letter-spacing: -.12em;
+}
+/* Aligne les trois boutons. Le padding agrandit leur zone cliquable. */
+nav {
+  display: flex;
+}
+nav button {
+  background: transparent;
+  border: 0;
+  padding: 12px 8px;
+  font-size: .9rem;
+}
+nav button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Place la légende et le bouton au bas de la scène. La légende laisse passer les gestes vers le canvas. */
+figcaption, #recentrer {
+  position: absolute;
+  bottom: 20px;
+}
+figcaption {
+  left: var(--marge);
+  pointer-events: none;
+}
+/* Ces titres partagent la police à empattements. clamp adapte ensuite la taille du grand titre à l’écran. */
+h1, h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.065em;
+}
+h1 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1;
+}
+h1 span {
+  color: #cdbea6;
+}
+figcaption p {
+  margin-top: 8px;
+  font-size: .8rem;
+}
+
+/* Les commandes superposées partagent une bordure claire et un fond sombre translucide. */
+.repere, #recentrer {
+  color: white;
+  border: 1px solid #ffffff70;
+  background: #232a26eb;
+  border-radius: 2rem;
+}
+
+/* Le JS fixe top et left sur le point projeté. translate aligne la pastille sur ce point.
+   nowrap garde le nom de la rubrique sur une ligne. */
+.repere {
+  position: absolute;
+  transform: translate(-6px, -50%);
+  font-size: .78rem;
+  padding: 6px 10px 6px 5px;
+  white-space: nowrap;
+}
+
+/* Dessine le point avec CSS. La classe vers-gauche retourne l’étiquette près du bord droit. */
+.repere::before {
+  content: "•";
+  margin-right: 6px;
+}
+.repere.vers-gauche {
+  transform: translate(calc(-100% + 6px), -50%);
+  direction: rtl;
+}
+.repere:hover, #recentrer:hover {
+  background: #444c46;
+}
+/* La commande de retour à la vue initiale s’ancre à droite, à la même marge que l’en-tête. */
+#recentrer {
+  right: var(--marge);
+  width: 44px;
+  height: 44px;
+  font-size: 1.45rem;
+}
+/* 50 % place le coin du message au centre. translate le décale de la moitié de sa propre taille. */
+#etat, noscript {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #232926;
+}
+
+/* Donne à la fenêtre une largeur confortable sur ordinateur, limitée à 90 % du téléphone.
+   max-height limite sa hauteur pour qu’elle reste consultable sur un petit écran. */
+dialog {
+  color-scheme: light;
+  color: #242822;
+  background: #f4f3ee;
+  width: min(28rem, 90vw);
+  max-height: 85dvh;
+  padding: clamp(20px, 4vw, 36px);
+  border: 0;
+  border-radius: 12px;
+}
+
+/* Le navigateur crée ce fond derrière la fenêtre ouverte. Une teinte sombre garde la rubrique lisible. */
+dialog::backdrop {
+  background: #171c19b8;
+}
+h2 {
+  font-size: 2.75rem;
+}
+h3 {
+  margin-bottom: 0;
+  font-size: 1.1rem;
+}
+/* Augmente l’espace entre les lignes du texte. Le lien et le bouton Fermer ont leurs propres styles. */
+dialog p {
+  line-height: 1.55;
+}
+dialog a {
+  text-underline-offset: .2em;
+}
+dialog form {
+  margin-top: 22px;
+}
+dialog button {
+  background: #242822;
+  color: white;
+  border: 0;
+  border-radius: 2rem;
+  padding: 8px 16px;
+}
+
+/* Ces ajustements s’appliquent jusqu’à 520 px de large pour que le menu tienne sur mobile. */
+@media (max-width: 520px) {
+  .signature, nav button {
+    font-size: .76rem;
+  }
+  .signature b {
+    font-size: 1.55rem;
+  }
+  nav button {
+    padding: 12px 4px;
+  }
+  figcaption p {
+    max-width: 70vw;
+  }
+}
