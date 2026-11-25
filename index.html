@@ -1,94 +1,20 @@
 <!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio | Alex Magnier</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- Les scripts de vendor/ sont fournis. defer laisse le navigateur lire le HTML avant leur exécution. -->
-  <script defer src="vendor/three.min.js"></script>
-  <!-- GLTFLoader ajoute la lecture des fichiers GLB à Three.js. -->
-  <script defer src="vendor/GLTFLoader.js"></script>
-  <!-- OrbitControls gère la rotation et le zoom avec la souris ou les doigts. -->
-  <script defer src="vendor/OrbitControls.js"></script>
-  <!-- Cette bibliothèque accélère la détection des pièces qui masquent les repères. -->
-  <script defer src="vendor/mesh-bvh.js"></script>
-  <!-- Ton point de départ JavaScript. type="module" permet à scene.js d’importer reperes.js. -->
-  <script type="module" src="scene.js"></script>
-</head>
-<body>
-  <!-- L’en-tête regroupe la signature et le menu. Le lien #rafale cible le main qui porte cet id. -->
-  <header class="site-header">
-    <a class="signature" href="#rafale"><b aria-hidden="true">am.</b> Alex Magnier</a>
-    <!-- Ce menu donne accès aux trois rubriques, y compris au clavier. -->
-    <nav aria-label="Rubriques du portfolio">
-      <!-- commandfor désigne l’id du dialog à ouvrir. show-modal l’affiche au-dessus de la page. -->
-      <button commandfor="projets" command="show-modal">Projets</button>
-      <button commandfor="profil" command="show-modal">À propos</button>
-      <button commandfor="parcours" command="show-modal">Parcours</button>
-    </nav>
-  </header>
-
-  <!-- Contenu principal de cette page. L’id sert aussi de destination à la signature. -->
-  <main id="rafale">
-    <!-- La figure associe le dessin à sa légende. aria-labelledby reprend le texte du h1 comme nom. -->
-    <figure aria-labelledby="titre">
-      <!-- Three.js dessine ici. Le texte du portfolio reste accessible dans le HTML. -->
-      <canvas aria-label="Vue interactive du Rafale en trois dimensions"></canvas>
-      <!-- La légende contient le titre principal et les instructions visibles, chacun avec sa balise. -->
-      <figcaption>
-        <h1 id="titre">Rafale<span>.</span></h1>
-        <p>Glisse pour tourner · Sélectionne un repère</p>
-      </figcaption>
-    </figure>
-
-    <!-- Chaque bouton est ancré à un point X Y Z du Rafale centré. reperes.js lit data-position.
-         Le bouton ouvre le même dialog que son équivalent du menu. hidden le masque avant son placement. -->
-    <button class="repere" data-position="-3.100 -1.050 -2.639" commandfor="projets" command="show-modal" hidden>Mes projets</button>
-    <button class="repere" data-position="0 0.258 3.161" commandfor="profil" command="show-modal" hidden>À propos</button>
-    <button class="repere" data-position="0.135 0.587 -5.289" commandfor="parcours" command="show-modal" hidden>Parcours</button>
-    <!-- La flèche rétablit la caméra de départ. aria-label donne un nom explicite à ce bouton sans texte. -->
-    <button id="recentrer" aria-label="Revenir à la vue de départ" title="Revenir à la vue de départ" hidden>↺</button>
-    <!-- role="status" permet d’annoncer le chargement. noscript s’affiche si JavaScript est désactivé. -->
-    <p id="etat" role="status">Chargement du Rafale…</p>
-    <noscript>Active JavaScript pour afficher la scène 3D.</noscript>
-  </main>
-
-  <!-- Une fenêtre par rubrique. Son id correspond aux boutons et aria-labelledby désigne son titre.
-       closedby="any" autorise aussi la fermeture par clic sur le fond dans les navigateurs compatibles. -->
-  <dialog id="projets" aria-labelledby="titre-projets" closedby="any">
-    <h2 id="titre-projets">Mes projets</h2>
-    <!-- Chaque projet forme un article avec son propre titre de niveau 3. -->
-    <article>
-      <h3>Modern Archive</h3>
-      <p>Un site sur les femmes qui ont marqué l’informatique. J’ai conçu les maquettes dans Figma puis intégré les biographies en HTML et CSS, avec un menu mobile en JavaScript.</p>
-    </article>
-    <!-- Chaque projet forme un article avec son propre titre de niveau 3. -->
-    <article>
-      <h3>QuickBase</h3>
-      <p>Un tableau de bord personnel que je développe en JavaScript pour garder mes données sur mon appareil.</p>
-    </article>
-    <a href="https://github.com/alex-magnier">Mon GitHub ↗</a>
-    <!-- Le mécanisme HTML method="dialog" ferme la fenêtre quand on valide le formulaire. -->
-    <form method="dialog"><button>Fermer</button></form>
-  </dialog>
-
-  <!-- La rubrique de présentation contient un h2 et des paragraphes que tu peux modifier ici. -->
-  <dialog id="profil" aria-labelledby="titre-profil" closedby="any">
-    <h2 id="titre-profil">À propos</h2>
-    <p>Moi, c’est Alex. J’étudie le développement et la data à Amiens. J’aime passer d’une maquette Figma à une interface qu’on peut vraiment manipuler.</p>
-    <p>Cette page est mon essai de navigation en 3D avec Three.js.</p>
-    <!-- Le mécanisme HTML method="dialog" ferme la fenêtre quand on valide le formulaire. -->
-    <form method="dialog"><button>Fermer</button></form>
-  </dialog>
-
-  <!-- Le h2 nomme la rubrique et le h3 présente l’établissement. -->
-  <dialog id="parcours" aria-labelledby="titre-parcours" closedby="any">
-    <h2 id="titre-parcours">Mon parcours</h2>
-    <h3>La Manu · Amiens</h3>
-    <p>Première année de Bachelor Chef de Projet Développement et Data. J’y apprends à concevoir des interfaces, à développer pour le web et à structurer mes projets.</p>
-    <!-- Le mécanisme HTML method="dialog" ferme la fenêtre quand on valide le formulaire. -->
-    <form method="dialog"><button>Fermer</button></form>
-  </dialog>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <title></title>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main></main>
+    <script type="module" src="./assets/js/script.js"></script>
+  </body>
 </html>
