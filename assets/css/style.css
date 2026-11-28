@@ -11,7 +11,23 @@ main {
   overflow: hidden;
 }
 
-p {
+#texte-ventre {
+  position: absolute;
+  top: 48%;
+  left: 40%;
+  z-index: 1;
+  color: white;
+  font-size: 4rem;
+  opacity: 0; /* invisible au départ */
+  transition: opacity 2s 1s; /* fondu de 2 s, après 1 s d'attente */
+  pointer-events: none;
+}
+
+#texte-ventre.visible {
+  opacity: 1;
+}
+
+#delay-text {
   position: absolute;
   bottom: 15%;
   left: 50%;
@@ -25,6 +41,10 @@ p {
   white-space: nowrap;
   border-right: 2px solid white;
   animation: typing 3s steps(60) forwards;
+}
+
+#delay-text.hidden {
+  opacity: 0;
 }
 
 @keyframes typing {
