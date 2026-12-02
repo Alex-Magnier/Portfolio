@@ -1,51 +1,162 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <!-- Métadonnées et ressources -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <script src="./assets/js/script.js" defer></script>
-    <title>Portfolio | Alex</title>
-</head>
-<body>
-    <!-- En-tête et navigation -->
-    <header>
-        <div id="burger-menu">
-            <h2>Accueil</h2>
-            <button id="burgerBtn"><img src="./assets/img/menu-burger-icon.svg" alt="burger-menu-icon" title="Icone Navigation" class="burger"></button>
-        </div>
-        <nav class="popupMenu" id="popupMenu">
-            <ul>
-                <li><a href="index.html" class="active">Accueil</a></li>
-                <li><a href="about.html">À propos</a></li>
-                <li><a href="project.html">Projets</a></li>
-                <li><a href="skill.html">Compétences</a></li>
-                <div class="contact">
-                    <a href="https://github.com/Alex-Magnier"><img src="./assets/img/github-logo.svg"></a>
-                    <a href="mailto:a.magnier.contact@gmail.com"><img src="./assets/img/mail-logo.svg"></a>
-                </div>
-            </ul>
-        </nav>
-    </header>
+<!doctype html>
+<html lang="fr" class="locked">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alex Magnier - Portfolio</title>
 
-    <!-- Contenu principal -->
-    <main>
-        <!-- Présentation et accès aux pages principales -->
-        <div class="main-container">
-            <h1>Alex.</h1>
-            <p>Étudiant à La Manu, en Bachelor Chef de Projet Développement et Data</p>
-            <div class="button-main">
-                <a href="project.html" id="project-button">Mes projets</a>
-                <a href="about.html" id="about-button">À propos</a>
-            </div>
+    <!-- CSS Locomotive Scroll + ton CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+
+    <!-- Bibliothèques Anime.js et Locomotive Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./assets/js/script.js"></script>
+    <script type="module" src="./assets/js/scroll.js"></script>
+  </head>
+  <body class="locked">
+    <!-- Le canvas 3D reste fixe derrière TOUT le site -->
+    <div id="rafale-section"></div>
+
+    <main data-scroll-container>
+      <div id="main-container">
+        <p id="text-back">Alex Magnier</p>
+        <p id="delay-text">Scroller pour continuer</p>
+      </div>
+
+      <div id="about">
+        <h2 class="reveal">À propos</h2>
+        <div id="about-text">
+          <p class="about-lead">
+            Je m'appelle Alex Magnier, je suis étudiant en 1re année de Bachelor
+            Chef de Projet développement d'IA et Data à La Manu à Amiens.
+          </p>
+          <p>
+            J'aime apprendre en réalisant des projets. Je développe
+            principalement en HTML, CSS, JavaScript, avec un intérêt pour
+            l'UI/UX design et le réseau. À côté des cours, j'expérimente la 3D
+            avec Three.js et
+          </p>
+          <p class="about-cta">
+            Je recherche actuellement un stage en développement ou en data
+            d'avril à juillet 2027.
+          </p>
         </div>
+      </div>
+
+      <div id="projects">
+        <h2 class="reveal">Mes Projets</h2>
+        <div class="card-container">
+          <div class="reveal">
+            <img
+              src="./assets/img/instant-gaming.png"
+              alt="Projet Instant Gaming"
+            />
+            <h3>Instant Gaming</h3>
+            <p>Copie conforme de la page d'accueil du site.</p>
+            <div>HTML, CSS, Figma, Git, Github Pages</div>
+            <a
+              href="https://github.com/Alex-Magnier/instant-gaming-page-accueil"
+              target="_blank"
+              >Voir le projet</a
+            >
+          </div>
+          <div class="reveal">
+            <img src="./assets/img/portfolio.png" alt="Projet Portfolio" />
+            <h3>Portfolio</h3>
+            <p>Le site sur lequel vous êtes actuellement</p>
+            <div>HTML, CSS, JavaScript, Three.js, Git, GitHub Pages</div>
+            <a href="https://github.com/Alex-Magnier/portfolio" target="_blank"
+              >Voir le projet</a
+            >
+          </div>
+          <div class="reveal">
+            <img src="./assets/img/bonappetit.png" alt="Projet Bon Appétit" />
+            <h3>Bon Apétit</h3>
+            <p>
+              Projet guidée en groupe, qui avait pour objectif de concevoir le
+              site d'un restaurant
+            </p>
+            <div>HTML, CSS, JavaScript, Git, GitHub Pages</div>
+            <a
+              href="https://github.com/Alex-Magnier/Bon-Appetit"
+              target="_blank"
+              >Voir le projet</a
+            >
+          </div>
+          <div class="reveal">
+            <img
+              src="./assets/img/lfeli.png"
+              alt="Projet Le lien entre les femmes et l'informatique"
+            />
+            <h3>L'histoire des femmes dans l'informatique</h3>
+            <p>
+              Projet qui avait ppour objectif de concevoir un site qui explique
+              l'histoire des femmes dans l'informatique afin de mieu comprendre
+              la place importante qu'elles ont dans ce secteur
+            </p>
+            <div>HTML, CSS, JavaScript, Git, GitHub Pages</div>
+            <a href="#" target="_blank">Voir le projet</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="skills">
+        <h2 class="reveal">Mes compétences</h2>
+        <ul>
+          <li class="reveal">HTML</li>
+          <li class="reveal">CSS</li>
+          <li class="reveal">JavaScript</li>
+          <li class="reveal">Three.js</li>
+          <li class="reveal">Python</li>
+          <li class="reveal">Git / GitHub</li>
+          <li class="reveal">Docker</li>
+          <li class="reveal">Figma</li>
+          <li class="reveal">Adobe Illustrator</li>
+        </ul>
+        <div>
+          <div
+            data-scroll
+            data-scroll-direction="horizontal"
+            data-scroll-speed="-5"
+          >
+            HTML — CSS — JavaScript — Three.js — Python — HTML — CSS —
+            JavaScript
+          </div>
+          <div
+            data-scroll
+            data-scroll-direction="horizontal"
+            data-scroll-speed="5"
+          >
+            Git — Docker — Figma — Flask — Git — Docker — Figma — Illustrator
+          </div>
+        </div>
+      </div>
+
+      <div id="contact">
+        <h2 class="reveal">Me contacter</h2>
+        <a class="reveal" href="mailto:a.magnier.contact@gmail.com">E-mail</a>
+        <a class="reveal" href="https://github.com/Alex-Magnier" target="_blank"
+          >GitHub</a
+        >
+      </div>
+
+      <footer>
+        <p class="reveal">© 2026 Alex Magnier</p>
+      </footer>
     </main>
-
-    <!-- Pied de page -->
-    <footer>
-        <p>Alex | Portfolio</p>
-    </footer>
-</body>
+  </body>
 </html>
