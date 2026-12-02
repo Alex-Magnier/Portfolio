@@ -43,7 +43,7 @@ const geoFlamme = new THREE.PlaneGeometry(1, 1)
   .rotateX(Math.PI / 2)
   .translate(0, 0, -0.5);
 
-new GLTFLoader(manager).load("./assets/models/rafale-0.glb", (gltf) => {
+new GLTFLoader(manager).load("assets/models/rafale-0.glb", (gltf) => {
   rafale = gltf.scene;
   rafale.position.set(0, 0, -20);
   scene.add(rafale);
@@ -81,7 +81,7 @@ new GLTFLoader(manager).load("./assets/models/rafale-0.glb", (gltf) => {
 });
 
 const matNuage = new THREE.SpriteMaterial({
-  map: loaderTex.load("./assets/img/nuage.png"),
+  map: loaderTex.load("assets/img/nuage.png"),
   transparent: true,
   opacity: 0.6,
   depthWrite: false,
