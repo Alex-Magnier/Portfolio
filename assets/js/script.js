@@ -200,8 +200,7 @@ function triggerRoll() {
 
   // 2e scroll : on débloque le scroll de la page
   if (unlocked) {
-    document.documentElement.classList.remove("locked");
-    document.body.classList.remove("locked");
+    document.querySelector("header").classList.remove("locked");
     window.removeEventListener("wheel", triggerRoll);
     window.removeEventListener("touchmove", triggerRoll);
   }

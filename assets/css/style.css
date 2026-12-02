@@ -11,9 +11,21 @@ body {
   -ms-overflow-style: none;
 }
 
-/* Verrouillé au départ : impossible de scroller */
-html.locked,
-body.locked {
+/* Verrouillé au départ : bloque le scroll de la page tant que le header a .locked */
+html:has(header.locked),
+body:has(header.locked) {
+  height: 100vh;
+  overflow: hidden;
+}
+
+header {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+header.locked {
   height: 100vh;
   overflow: hidden;
 }
@@ -30,7 +42,7 @@ canvas {
 #rafale-section {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   overflow: hidden;
 }
 
