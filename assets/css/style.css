@@ -1,0 +1,317 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --font-primary: "Sora", sans-serif;
+  --color-text: #e8eaec;
+  --color-primary: #252b31;
+  --color-secondary: #858d95;
+  --background: #101317;
+}
+
+html,
+body {
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+}
+
+/* Verrouillé au départ jusqu'au 2e scroll */
+html.locked,
+body.locked {
+  height: 100vh;
+  overflow: hidden;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+canvas {
+  display: block;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 4px;
+}
+
+/* État initial pour les animations Anime.js */
+.reveal {
+  opacity: 0;
+}
+
+/* Partie du rafale en three.js (le background du site) */
+#main-container {
+  position: relative;
+  height: 100vh;
+}
+
+#rafale-section {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+#text-back {
+  position: absolute;
+  top: 48%;
+  left: 40%;
+  z-index: 1;
+  color: var(--color-text);
+  font-size: 64px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 2s 1s;
+  pointer-events: none;
+}
+
+#text-back.visible {
+  opacity: 1;
+}
+
+#delay-text {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-text);
+  z-index: 1000;
+  font-size: 24px;
+}
+
+#delay-text.hidden {
+  opacity: 0;
+}
+
+/* Partie à propos */
+#about {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 160px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2%;
+  line-height: 1.5;
+}
+
+#about > h2 {
+  color: var(--color-secondary);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+#about-text {
+  font-size: clamp(28px, 3.8vw, 52px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  max-width: 1100px;
+}
+
+#about-text span {
+  display: inline-block;
+  margin-right: 0.28em;
+}
+
+#about-text .about-lead {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+  margin-bottom: 24px;
+}
+
+#about-text p:not(.about-lead) {
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-secondary);
+  margin-bottom: 24px;
+}
+
+#about-text .about-cta {
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* Partie des projets */
+#projects {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 160px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#projects > h2 {
+  color: var(--color-secondary);
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.card-container > div {
+  flex: 1 1 30%;
+  min-width: 260px;
+  background: rgba(37, 43, 49, 0.82);
+  backdrop-filter: blur(10px);
+  border-radius: 19px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-container > div img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 13px;
+  background: var(--color-primary);
+}
+
+.card-container > div h3 {
+  font-size: 26px;
+}
+
+.card-container > div p {
+  color: var(--color-secondary);
+  flex-grow: 1;
+}
+
+.card-container > div div {
+  color: var(--color-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card-container > div a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
+/* Partie des compétences */
+#skills {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 160px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#skills > h2 {
+  color: var(--color-secondary);
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+#skills ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+#skills li {
+  padding: 13px 26px;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  font-weight: 600;
+  background: rgba(37, 43, 49, 0.82);
+}
+
+/* Bandeaux horizontaux */
+#skills > div {
+  margin: 64px -10vw 0;
+  overflow: hidden;
+}
+
+#skills > div > div {
+  white-space: nowrap;
+  font-size: clamp(56px, 11vw, 144px);
+  font-weight: 700;
+  line-height: 1.1;
+  will-change: transform;
+}
+
+/* 2e ligne décalée à gauche pour croiser la 1re ligne au scroll */
+#skills > div > div:nth-child(2) {
+  margin-left: -35vw;
+}
+
+/* Partie contact */
+#contact {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 160px 10%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+#contact h2 {
+  flex-basis: 100%;
+  font-size: clamp(48px, 9vw, 128px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+#contact a {
+  padding: 16px 32px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid var(--color-secondary);
+  transition: transform 0.3s ease;
+}
+
+#contact a:hover {
+  transform: scale(1.05);
+}
+
+#contact a:nth-of-type(2) {
+  background: transparent;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  padding: 32px 10%;
+  color: var(--color-secondary);
+  display: flex;
+  justify-content: center;
+}
