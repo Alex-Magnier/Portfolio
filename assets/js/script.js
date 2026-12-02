@@ -1,210 +1,210 @@
-//
-// Toute cette première partie permet de gérer le comportement du modèle 3D
-//
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { locoScroll } from "./scroll.js";
 
-// 0. préchargement des ressources
-const manager = new THREE.LoadingManager();
-manager.onLoad = () => {
-  console.log("Toutes les ressources sont chargées !");
-  animate();
-};
+const { lerp, smoothstep } = THREE.MathUtils;
+const v = (x, y, z) => new THREE.Vector3(x, y, z);
 
-const rafaleSection = document.querySelector("#rafale-section");
-
-// 1. Scène
+// 1. Scène, caméra et rendu
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x101216);
-scene.fog = new THREE.Fog(0x202733, 25, 80);
+scene.fog = new THREE.Fog(0x141820, 25, 80);
 
-// 2. Caméra
 const camera = new THREE.PerspectiveCamera(
   35,
-  rafaleSection.clientWidth / rafaleSection.clientHeight,
+  innerWidth / innerHeight,
   0.1,
   1000,
 );
 camera.position.set(-18, 8, 0);
-camera.lookAt(0, 0, 0);
 
-// 3. Moteur de rendu dans #rafale-section
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(rafaleSection.clientWidth, rafaleSection.clientHeight);
-rafaleSection.appendChild(renderer.domElement);
-
-// 4. Éclairage
-const ambientLight = new THREE.AmbientLight(0x4a5b75, 0.25);
-scene.add(ambientLight);
-
-const directionalLight = new THREE.DirectionalLight(0x000000, 2.8);
-directionalLight.position.set(0, 15, 2);
-scene.add(directionalLight);
-
+renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.9; // Baisse légèrement la luminosité globale (1 par défaut)
+renderer.toneMappingExposure = 0.9;
+document.querySelector("#rafale-section").appendChild(renderer.domElement);
 
-// 5. Chargement du modèle 3D
-let rafale; // permet de réutiliser facilement le modele 3d
-let flame; // la post-combustion
-const loader = new GLTFLoader(manager);
-loader.load("./assets/models/rafale-0.glb", (gltf) => {
+window.addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// 2. Rafale, flammes 3D (plans croisés) et nuages
+const manager = new THREE.LoadingManager(() => animate());
+const loaderTex = new THREE.TextureLoader(manager);
+const flammes = [];
+let rafale;
+
+const texFlamme = loaderTex.load(
+  `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><radialGradient id="g"><stop offset="0%" stop-color="white"/><stop offset="30%" stop-color="white" stop-opacity="0.6"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient><circle cx="64" cy="64" r="64" fill="url(%23g)"/></svg>`,
+);
+const geoFlamme = new THREE.PlaneGeometry(1, 1)
+  .rotateX(Math.PI / 2)
+  .translate(0, 0, -0.5);
+
+new GLTFLoader(manager).load("./assets/models/rafale-0.glb", (gltf) => {
   rafale = gltf.scene;
   rafale.position.set(0, 0, -20);
   scene.add(rafale);
 
-  // On trouve l'arrière de l'avion (le Z le plus petit) avec une boîte englobante
-  const box = new THREE.Box3().setFromObject(rafale);
-  const backrafale = box.min.z - rafale.position.z;
+  const arriere =
+    new THREE.Box3().setFromObject(rafale).min.z - rafale.position.z;
 
-  flame = createFlame();
-  // x, y, z : réglages pour caler la flamme sur la tuyère
-  flame.position.set(0, -0.2, backrafale + 2);
-  rafale.add(flame); // la flamme suit l'avion dans tous ses mouvements
+  // 2 tuyères × 3 couches de couleur (2 plans croisés en "+" pour rester visibles sous tous les angles)
+  [-0.45, 0.45].forEach((x) => {
+    [
+      [0x9b5587, 7, 2.5],
+      [0xff8219, 4, 1.5],
+      [0xfff5d2, 2, 0.8],
+    ].forEach(([color, L, H]) => {
+      const mat = new THREE.MeshBasicMaterial({
+        map: texFlamme,
+        color,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        fog: false,
+      });
+      const paire = new THREE.Group();
+      const planVertical = new THREE.Mesh(geoFlamme, mat);
+      planVertical.rotation.z = Math.PI / 2;
+
+      paire.add(new THREE.Mesh(geoFlamme, mat), planVertical);
+      paire.position.set(x, 0, arriere + 2);
+      paire.userData = { L, H };
+      rafale.add(paire);
+      flammes.push(paire);
+    });
+  });
 });
 
-// Chargement du nuage
-const cloudLoader = new THREE.TextureLoader(manager);
-const cloudTexture = cloudLoader.load("./assets/img/nuage.png");
-const cloudMaterial = new THREE.SpriteMaterial({
-  map: cloudTexture,
+const matNuage = new THREE.SpriteMaterial({
+  map: loaderTex.load("./assets/img/nuage.png"),
   transparent: true,
   opacity: 0.6,
   depthWrite: false,
 });
-const clouds = [];
-
-for (let i = 0; i < 30; i++) {
-  const cloud = new THREE.Sprite(cloudMaterial);
-
-  cloud.position.set(
-    10 + Math.random() * 40,
+const nuages = Array.from({ length: 40 }, (_, i) => {
+  const nuage = new THREE.Sprite(matNuage);
+  nuage.position.set(
+    (i % 2 ? 1 : -1) * (20 + Math.random() * 40),
     (Math.random() - 0.5) * 30,
     (Math.random() - 0.5) * 100,
   );
-  cloud.scale.set(20, 10, 1); // taille du nuage
-  scene.add(cloud); // ajoute un nuage a la scene
-  clouds.push(cloud); // ajoute un nuage dans le tableau
-}
-
-//
-// ===== POST-COMBUSTION =====
-//
-
-function createGlowTexture() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 128;
-  canvas.height = 128;
-  const ctx = canvas.getContext("2d");
-  const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gradient.addColorStop(0, "rgba(255,255,255,1)");
-  gradient.addColorStop(0.3, "rgba(255,255,255,0.6)");
-  gradient.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 128, 128);
-  return new THREE.CanvasTexture(canvas);
-}
-const glowTexture = createGlowTexture();
-
-function createGlow(color, length, height) {
-  const material = new THREE.SpriteMaterial({
-    map: glowTexture,
-    color: color,
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    fog: false,
-  });
-  const sprite = new THREE.Sprite(material);
-  sprite.userData.length = length;
-  sprite.userData.height = height;
-  sprite.scale.set(length, height, 1);
-  sprite.position.z = -length / 3;
-  return sprite;
-}
-
-function createFlame() {
-  const group = new THREE.Group();
-  group.add(createGlow(0x9b5587, 7, 1.6));
-  group.add(createGlow(0xff8219, 4, 0.9));
-  group.add(createGlow(0xfff5d2, 2, 0.5));
-  return group;
-}
-
-// 6. Adaptation au redimensionnement
-window.addEventListener("resize", () => {
-  camera.aspect = rafaleSection.clientWidth / rafaleSection.clientHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(rafaleSection.clientWidth, rafaleSection.clientHeight);
+  nuage.scale.set(20, 10, 1);
+  scene.add(nuage);
+  return nuage;
 });
 
-// 7. rendu de la scene et de la camera et animations
-const clock = new THREE.Clock();
+// 3. Plans de caméra par section
+const ETAPES = [
+  {
+    pos: v(-18, 8, 0),
+    look: v(0, 0, 0),
+    roll: -Math.PI / 1.5,
+    boost: 0,
+    fly: 0,
+  }, // Accueil
+  { pos: v(0, 0, 20), look: v(0, 0.5, 2), roll: -0.25, boost: 0, fly: 0 }, // À propos
+  { pos: v(-10, 2, -14), look: v(0, 0, -2), roll: 0.2, boost: 0, fly: 0 }, // Projets
+  { pos: v(0, 24, -6), look: v(0, 0, 0), roll: 0, boost: 0, fly: 0 }, // Compétences
+  { pos: v(0, 5, -40), look: v(0, 0, 20), roll: 0, boost: 1, fly: 70 }, // Contact
+  { pos: v(0, 4, -40), look: v(0, 0, 30), roll: 0, boost: 1, fly: 90 }, // Fin
+];
+const sections = [
+  "#main-container",
+  "#about",
+  "#projects",
+  "#skills",
+  "#contact",
+].map((s) => document.querySelector(s));
 
-const vectorTarget = new THREE.Vector3(0, 0, 0);
-const smoothness = 0.02;
+// 4. Boucle d'animation
+const clock = new THREE.Clock();
+const camCible = v(0, 0, 0),
+  lookCible = v(0, 0, 0),
+  lookActuel = v(0, 0, 0),
+  avionCible = v(0, 0, 0);
+let ancienY = 0,
+  vitesse = 0,
+  rollIntro = 0;
 
 function animate() {
   requestAnimationFrame(animate);
-  const time = clock.getElapsedTime();
+  const temps = clock.getElapsedTime();
+  const y = window.scrollState?.y || 0;
 
+  // Étape actuelle et avancement t (0 -> 1)
+  const posY = [
+    ...sections.map((s) => s.offsetTop),
+    Math.max(window.scrollState?.limit || 0, sections[4].offsetTop + 1),
+  ];
+  let i = posY.findIndex((_, idx) => y < posY[idx + 1]);
+  if (i === -1) i = ETAPES.length - 2;
+  const a = ETAPES[i],
+    b = ETAPES[i + 1];
+  const t = smoothstep(y, posY[i], posY[i + 1]);
+
+  // Caméra
+  camera.position.lerp(camCible.lerpVectors(a.pos, b.pos, t), 0.06);
+  camera.lookAt(
+    lookActuel.lerp(lookCible.lerpVectors(a.look, b.look, t), 0.06),
+  );
+
+  // Avion et post-combustion
   if (rafale) {
-    vectorTarget.y = Math.sin(time) * 0.1;
-    rafale.position.lerp(vectorTarget, smoothness);
-    rafale.rotation.x = Math.sin(time * 2.8) * 0.01;
-    rafale.rotation.z +=
-      ((rafale.userData.roll || 0) - rafale.rotation.z) * 0.03;
+    avionCible.set(0, Math.sin(temps) * 0.1, lerp(a.fly, b.fly, t));
+    rafale.position.lerp(avionCible, 0.02);
+    rafale.rotation.x = Math.sin(temps * 2.8) * 0.01;
 
-    if (flame) {
-      for (const glow of flame.children) {
-        const flicker = 1 + Math.sin(time * 40) * 0.04 + Math.random() * 0.1;
-        const length = glow.userData.length * flicker;
-        glow.scale.x = length;
-        glow.scale.y = glow.userData.height * (0.95 + Math.random() * 0.1);
-        glow.position.z = -length / 2;
-      }
-    }
+    const roll = document.body.classList.contains("locked")
+      ? rollIntro
+      : lerp(a.roll, b.roll, t);
+    rafale.rotation.z += (roll - rafale.rotation.z) * 0.03;
+
+    const boost = lerp(a.boost, b.boost, t);
+    flammes.forEach((f) => {
+      const L =
+        f.userData.L *
+        (1 + Math.sin(temps * 40) * 0.04 + Math.random() * 0.1) *
+        (1 + boost * 0.8);
+      const H = f.userData.H * (0.95 + Math.random() * 0.1);
+      f.scale.set(H, H, L);
+    });
   }
 
-  for (const cloud of clouds) {
-    cloud.position.z -= 1.8;
-
-    if (cloud.position.z < -50) {
-      cloud.position.z = 50;
-    }
-  }
+  // Nuages
+  vitesse += (Math.abs(y - ancienY) - vitesse) * 0.1;
+  ancienY = y;
+  nuages.forEach((n) => {
+    n.position.z -= 1.8 + Math.min(vitesse * 0.2, 6);
+    if (n.position.z < -50) n.position.z = 50;
+  });
 
   renderer.render(scene, camera);
 }
 
-//
-// Toute la partie ci-dessous permet de gérer le comportement js du site
-//
-let unlocked = false;
-
-function triggerRoll() {
+// 5. Intro en 2 scrolls
+let etapeIntro = 0;
+function gererIntro() {
   if (!rafale) return;
-
-  // 1er scroll : on lance l'animation
-  if (!rafale.userData.roll) {
-    rafale.userData.roll = -Math.PI / 1.5;
+  if (etapeIntro === 0) {
+    etapeIntro = 1;
+    rollIntro = -Math.PI / 1.5;
     document.querySelector("#delay-text").classList.add("hidden");
-    document.querySelector("#texte-ventre").classList.add("visible");
-
-    // le 2e scroll n'est pris en compte qu'après ce délai
-    setTimeout(() => {
-      unlocked = true;
-    }, 2500);
-    return;
-  }
-
-  // 2e scroll : on débloque le scroll de la page
-  if (unlocked) {
-    document.querySelector("header").classList.remove("locked");
-    window.removeEventListener("wheel", triggerRoll);
-    window.removeEventListener("touchmove", triggerRoll);
+    document.querySelector("#text-back").classList.add("visible");
+    setTimeout(() => (etapeIntro = 2), 2500);
+  } else if (etapeIntro === 2) {
+    [document.documentElement, document.body].forEach((el) =>
+      el.classList.remove("locked"),
+    );
+    locoScroll.update();
+    locoScroll.start();
+    ["wheel", "touchmove"].forEach((e) =>
+      window.removeEventListener(e, gererIntro),
+    );
   }
 }
-
-window.addEventListener("wheel", triggerRoll);
-window.addEventListener("touchmove", triggerRoll);
+["wheel", "touchmove"].forEach((e) => window.addEventListener(e, gererIntro));
