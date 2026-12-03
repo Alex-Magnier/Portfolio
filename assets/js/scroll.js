@@ -14,7 +14,7 @@ locoScroll.stop();
 // Met à jour la hauteur du scroll dès que les images, la police ou la fenêtre changent de taille
 new ResizeObserver(() => locoScroll.update()).observe(container);
 
-// Découpage des mots "À propos" + timeline Anime.js
+// Découpage des mots "À propos"
 const aboutText = document.querySelector("#about-text");
 aboutText.innerHTML = aboutText.textContent
   .trim()
